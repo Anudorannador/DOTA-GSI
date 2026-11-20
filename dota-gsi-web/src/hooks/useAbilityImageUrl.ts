@@ -57,7 +57,8 @@ export function useAbilityImageUrl(abilityName: string | undefined) {
     refetchInterval: (query) => {
       const data = query.state.data as { url: string | null; notFound: boolean } | undefined
       if (!data) return 60_000
-      if (data.notFound) return false
+      // A hard 404 right after a patch is usually CDN lag, not a missing icon.
+      if (data.notFound) return 10 * 60_000
       return data.url ? false : 60_000
     },
   })

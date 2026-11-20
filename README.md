@@ -74,16 +74,25 @@ Important:
 }
 ```
 
-## Patch compatibility (Dota 2 7.41)
+## Patch compatibility (Dota 2 7.42)
 
-- **Facets were removed from the game in 7.41.** The dashboard never
-  rendered facets, so nothing changes; the GSI still emits a vestigial
-  `hero.facet` field (always `0`), which is ignored.
-- **Neutral items** still use the Madstone crafting system. Since 7.41,
-  Enchantment options depend on the hero's primary attribute (no longer random)
-  and tiers 2-5 offer 5 choices instead of 4. The crafted result is still one
-  Artifact + one Enchantment, which the dashboard reads from the
-  `neutralitems` block (keep `"neutralitems" "1"` in the config above).
+- **Facets were removed from the game in 7.41** and did not return in 7.42.
+  The dashboard never rendered them; the vestigial `hero.facet` field is ignored.
+- **Neutral items now have four tiers** (0:00, 15:00, 30:00, 50:00) instead of
+  five. Each tier is split into four artifact pools of three; the four artifact
+  choices are fixed at match start, and the current artifact can be kept when
+  crafting the next tier. Enchantments still depend on the hero's primary
+  attribute, and the old Tier 5 enchantments moved to Tier 4. Reforging a Tier 4
+  item is unlimited from 65:00, at +6 Madstone per reforge.
+- The dashboard reads the crafted Artifact + Enchantment from the `neutralitems`
+  block (keep `"neutralitems" "1"` in the config above). The selection logic
+  scans `tierN` keys instead of assuming a tier count, so the 5-to-4 change
+  needs no code change.
+- **New items** resolve icons by internal name; if the CDN has no icon yet, the
+  slot shows a text label. Removed items simply stop appearing.
+- Not rendered, so unaffected: glyph charges, Roshan, Tormentor, Twin Gates,
+  creep timings, couriers, Item Potency, and the HP/Strength/Intelligence
+  rebalance (all values arrive pre-computed in the payload).
 
 ## License
 
